@@ -10,7 +10,7 @@ export const BRAND_INFO = {
   tagline: "Heritage & Grace",
   hotline: "0909 093 123 - Mr. Khoa",
   email: "cs1@mars-vn.com",
-  address: "District 2, Ho Chi Minh City, VietNam",
+  address: "Binh Trung District, Ho Chi Minh City, Vietnam",
 };
 
 export const COMPANY_STATS = [
