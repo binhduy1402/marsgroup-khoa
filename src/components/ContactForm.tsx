@@ -95,7 +95,7 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
     setErrMessage("");
 
     try {
-      const response = await fetch("https://duynpb5.app.n8n.cloud/webhook/mars-group-khoa", {
+      const response = await fetch("https://n8n.binhduy.xyz/webhook/marsgroup-khoa", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
