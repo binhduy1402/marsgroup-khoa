@@ -297,7 +297,8 @@ export default function Collections({ onSelectCollection }: CollectionsProps) {
                       alt={collection.title}
                       className="h-full w-full object-cover"
                       draggable={false}
-                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 

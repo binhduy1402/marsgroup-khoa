@@ -19,7 +19,8 @@ export default function Navbar({ onInquireClick }: NavbarProps) {
         setIsScrolled(false);
       }
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -58,8 +59,7 @@ export default function Navbar({ onInquireClick }: NavbarProps) {
           <div className="hidden md:block">
             <button
               onClick={onInquireClick}
-              className="inline-flex items-center justify-center px-5 py-2.5 bg-primary-brand hover:bg-primary-brand-hover text-white text-xs font-bold tracking-widest rounded-sm transition-all shadow-md hover:shadow-lg uppercase gap-2 hover:translate-y-[-1px]"
-              style={{ backgroundColor: "#7c142b" }}
+              className="inline-flex items-center justify-center px-5 py-2.5 bg-primary-brand hover:bg-primary-brand-hover text-white text-xs font-bold tracking-widest rounded-full transition-all shadow-[0_8px_20px_rgba(124,20,43,0.22)] hover:shadow-[0_12px_26px_rgba(124,20,43,0.3)] uppercase gap-2 hover:translate-y-[-1px]"
             >
               Yêu Cầu Báo Giá
               <ArrowRight className="w-3.5 h-3.5" />
@@ -71,7 +71,8 @@ export default function Navbar({ onInquireClick }: NavbarProps) {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-md text-charcoal-text hover:text-primary-brand transition-colors focus:outline-none"
-              aria-label="Toggle Menu"
+              aria-label={isOpen ? "Đóng menu" : "Mở menu"}
+              aria-expanded={isOpen}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -81,7 +82,7 @@ export default function Navbar({ onInquireClick }: NavbarProps) {
 
       {/* Mobile Menu Panel */}
       {isOpen && (
-        <div className="md:hidden bg-cream-bg border-b border-secondary-brand/10 animate-fadeIn">
+        <div className="md:hidden mt-3 bg-cream-bg/98 backdrop-blur-md border-b border-secondary-brand/10 animate-fadeIn">
           <div className="px-4 pt-2 pb-6 space-y-3 shadow-lg">
             {NAVIGATION_LINKS.map((link) => (
               <a
@@ -98,7 +99,7 @@ export default function Navbar({ onInquireClick }: NavbarProps) {
                 onInquireClick();
                 setIsOpen(false);
               }}
-              className="mt-2 w-full rounded-full bg-[#7c142b] px-4 py-3 text-sm font-semibold uppercase tracking-widest text-white transition hover:bg-[#701329]"
+              className="mt-2 w-full rounded-full bg-primary-brand px-4 py-3 text-sm font-semibold uppercase tracking-widest text-white transition hover:bg-primary-brand-hover"
             >
               Yêu Cầu Báo Giá
             </button>

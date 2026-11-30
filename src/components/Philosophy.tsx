@@ -45,6 +45,8 @@ export default function Philosophy({ onOpenStory }: PhilosophyProps) {
                 <img
                   src={story.cardImage}
                   alt={story.cardTitle}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-[3000ms] ease-out group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-black/0" />

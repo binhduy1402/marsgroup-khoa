@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { BRAND_INFO } from "../data";
 
-import hero1 from "../assets/hero01.avif";
-import hero2 from "../assets/hero02.avif";
-import hero3 from "../assets/hero03.jpg";
-import hero4 from "../assets/hero04.jpg";
+import hero1 from "../assets/hero01.webp";
+import hero2 from "../assets/hero02.webp";
+import hero3 from "../assets/hero03.webp";
+import hero4 from "../assets/hero04.webp";
 
 import zaloQR from "../assets/zalo-qr.png";
 
@@ -63,7 +64,7 @@ export default function Hero({
                 </span>
 
                 <a
-                  href="tel:0903731769"
+                  href={`tel:${BRAND_INFO.hotlineTel}`}
                   className="mt-1 text-[1.3rem] font-bold leading-none text-[#7c142b]"
                 >
                   0909 093 123 - Mr. Khoa
@@ -71,7 +72,7 @@ export default function Hero({
               </div>
 
               <a
-                href="https://zalo.me/2446504417439174890"
+                href={BRAND_INFO.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ml-8 flex shrink-0 flex-col items-center gap-1"
@@ -97,11 +98,11 @@ export default function Hero({
             </div>
 
             <h1 className="mt-3">
-              <span className="block font-['Lora'] font-bold text-[#222] leading-[1] text-[2.35rem] sm:text-[2.8rem] md:text-[3.5rem] lg:text-[4rem]">
+              <span className="block font-serif font-bold text-[#222] leading-[1] text-[2.35rem] sm:text-[2.8rem] md:text-[3.5rem] lg:text-[4rem]">
                 Giải Pháp Quà Tặng
               </span>
 
-              <span className="mt-3 block font-['Lora'] italic font-semibold text-[#7c142b] leading-[1.05] tracking-[-0.04em] text-[2.15rem] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[4rem] drop-shadow-[0_2px_8px_rgba(124,20,43,0.15)]">
+              <span className="mt-3 block font-serif italic font-semibold text-[#7c142b] leading-[1.05] tracking-[-0.04em] text-[2.15rem] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[4rem] drop-shadow-[0_2px_8px_rgba(124,20,43,0.15)]">
                 Nhanh Trong Tư Vấn
                 <br />
                 Chắc Trong Thực Thi
@@ -149,7 +150,9 @@ export default function Hero({
                     <img
                       key={index}
                       src={image}
-                      alt={`Hero ${index + 1}`}
+                      alt={`Quà tặng doanh nghiệp Mars Group ${index + 1}`}
+                      decoding="async"
+                      fetchPriority={index === 0 ? "high" : "low"}
                       className={`hero-image absolute inset-0 h-full w-full rounded-xl object-cover ${
                         currentImage === index
                           ? "hero-image--active z-10"

@@ -1,17 +1,20 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @import "tailwindcss";
 
 @theme {
   /* Typography */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-serif: "Lora", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Lora", Georgia, serif;
+
+  /* Breakpoints */
+  --breakpoint-xs: 26rem;
 
   /* Burgundy Luxury Palette */
   --color-primary-brand: #7c142b;
+  --color-primary-brand-hover: #661126;
   --color-primary-dark: #4f0b1c;
+  --color-plum: #230b14;
 
   /* Gold */
   --color-muted-gold: #c9a227;
@@ -29,6 +32,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -238,6 +242,17 @@
 
 .workflow-glow {
   animation: workflowGlow 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fadeIn { animation: fadeIn 0.25s ease-out both; }
+@keyframes scaleUp { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+.animate-scaleUp { animation: scaleUp 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@keyframes zaloPing { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+.zalo-ping { animation: zaloPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .zalo-ping, .animate-marquee { animation: none; }
 }
 
 }

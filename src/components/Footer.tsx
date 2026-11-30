@@ -1,5 +1,6 @@
 import logo from "../assets/logo_mars.png";
 import { Globe, ShieldCheck, Mail, Phone, MapPin} from "lucide-react";
+import { BRAND_INFO } from "../data";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -22,7 +23,13 @@ export default function Footer() {
               href="#"
               className="inline-flex items-center rounded-2xl bg-white px-4 py-3 shadow-lg shadow-black/20"
             >
-              <img src={logo} alt="MARS Group" className="h-16 w-auto" />
+              <img
+                src={logo}
+                alt="MARS Group"
+                loading="lazy"
+                decoding="async"
+                className="h-16 w-auto"
+              />
             </a>
 
             <p className="max-w-sm text-xs font-light leading-relaxed text-white/55">
@@ -132,15 +139,20 @@ export default function Footer() {
             </h4>
 
             <div className="space-y-3.5 text-xs">
-              <div className="flex items-start gap-2.5">
+              <a
+                href={`mailto:${BRAND_INFO.email}`}
+                className="group flex items-start gap-2.5"
+              >
                 <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-gold" />
                 <div>
                   <p className="mb-0.5 uppercase tracking-wider text-white/40">
                     Email
                   </p>
-                  <p className="text-white/80">cs1@mars-vn.com</p>
+                  <p className="text-white/80 transition-colors group-hover:text-[#f8d48e]">
+                    {BRAND_INFO.email}
+                  </p>
                 </div>
-              </div>
+              </a>
 
               <div className="flex items-start gap-2.5">
                 <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-gold" />
@@ -153,15 +165,20 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5">
+              <a
+                href={`tel:${BRAND_INFO.hotlineTel}`}
+                className="group flex items-start gap-2.5"
+              >
                 <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-gold" />
                 <div>
                   <p className="mb-0.5 uppercase tracking-wider text-white/40">
                     Hotline
                   </p>
-                  <p className="text-white/80">0909 093 123 - Mr. Khoa</p>
+                  <p className="text-white/80 transition-colors group-hover:text-[#f8d48e]">
+                    {BRAND_INFO.hotline}
+                  </p>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
 

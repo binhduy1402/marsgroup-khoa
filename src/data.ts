@@ -1,14 +1,16 @@
 import { Collection, PhilosophyItem, WorkflowStep, Project, Testimonial } from "./types";
 
-import collection1 from "./assets/collection/collection1.jpg";
-import collection2 from "./assets/collection/collection2.jpg";
-import collection3 from "./assets/collection/collection3.jpg";
-import collection4 from "./assets/collection/collection4.jpg";
+import collection1 from "./assets/collection/collection1.webp";
+import collection2 from "./assets/collection/collection2.webp";
+import collection3 from "./assets/collection/collection3.webp";
+import collection4 from "./assets/collection/collection4.webp";
 
 export const BRAND_INFO = {
   name: "Mars Group",
   tagline: "Heritage & Grace",
   hotline: "0909 093 123 - Mr. Khoa",
+  hotlineTel: "0909093123",
+  zaloUrl: "https://zalo.me/2446504417439174890",
   email: "cs1@mars-vn.com",
   address: "Binh Trung Ward, Ho Chi Minh City, Vietnam",
 };

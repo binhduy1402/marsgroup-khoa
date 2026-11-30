@@ -155,8 +155,8 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
             </div>
 
             {isSubmitSuccess ? (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-sm p-8 text-center flex flex-col items-center justify-center space-y-4 animate-scaleUp max-w-full mx-auto">
-                <CheckCircle2 className="w-16 h-16 text-emerald-600 animate-bounce" />
+              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center flex flex-col items-center justify-center space-y-4 animate-scaleUp max-w-full mx-auto">
+                <CheckCircle2 className="w-16 h-16 text-emerald-600" />
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-emerald-900">
                   Gửi Yêu Cầu Thành Công!
                 </h3>
@@ -173,7 +173,7 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
                     setErrMessage("");
                     setIsSubmitSuccess(false);
                   }}
-                  className={`w-full sm:w-auto min-w-[220px] px-6 py-3 rounded-sm transition-all duration-300 ${
+                  className={`w-full sm:w-auto min-w-[220px] px-6 py-3 rounded-full transition-all duration-300 ${
                     countdown > 0
                       ? "bg-gray-300 text-gray-600 cursor-not-allowed font-mono text-lg tracking-[0.25em] font-bold"
                       : "bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold tracking-widest uppercase"
@@ -191,74 +191,84 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
                   onChange={(e) => setWebsite(e.target.value)}
                   autoComplete="off"
                   tabIndex={-1}
+                  aria-hidden="true"
                   className="hidden"
                 />
 
                 {errMessage && (
-                  <div className="p-3.5 bg-red-50 border border-red-200 text-xs text-red-700 font-medium rounded-sm">
+                  <div role="alert" className="p-3.5 bg-red-50 border border-red-200 text-xs text-red-700 font-medium rounded-lg">
                     {errMessage}
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
+                  <label htmlFor="cf-name" className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
                     Họ và Tên (*)
                   </label>
                   <input
                     type="text"
                     required
+                    id="cf-name"
+                    autoComplete="name"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Nhập họ và tên"
-                    className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
+                    className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none focus:ring-4 focus:ring-primary-brand/10 rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
+                    <label htmlFor="cf-company" className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
                       Tên doanh nghiệp (*)
                     </label>
                     <input
                       type="text"
                       required
+                      id="cf-company"
+                      autoComplete="organization"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Tên doanh nghiệp của bạn"
-                      className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
+                      className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none focus:ring-4 focus:ring-primary-brand/10 rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
+                    <label htmlFor="cf-phone" className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
                       Số điện thoại (*)
                     </label>
                     <input
                       type="tel"
                       required
+                      id="cf-phone"
+                      autoComplete="tel"
+                      inputMode="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="Số điện thoại liên hệ"
-                      className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
+                      className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none focus:ring-4 focus:ring-primary-brand/10 rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
+                  <label htmlFor="cf-email" className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase mb-1.5">
                     Email
                   </label>
                   <input
                     type="email"
+                    id="cf-email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email nhận báo giá"
-                    className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
+                    className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none focus:ring-4 focus:ring-primary-brand/10 rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase">
+                    <label htmlFor="cf-message" className="block text-[10px] font-bold tracking-wider text-charcoal-text/60 uppercase">
                       Lời Nhắn / Yêu Cầu Chế Tác
                     </label>
                     {prefilledProduct && (
@@ -268,11 +278,12 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
                     )}
                   </div>
                   <textarea
+                    id="cf-message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Mô tả nhu cầu của doanh nghiệp để nhận giải pháp và báo giá phù hợp."
-                    className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
+                    className="w-full px-4 py-3 bg-white border border-secondary-brand/10 hover:border-primary-brand/30 focus:border-primary-brand focus:outline-none focus:ring-4 focus:ring-primary-brand/10 rounded-sm text-sm text-charcoal-text font-light tracking-wide transition-all"
                   />
                 </div>
 
@@ -280,8 +291,7 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center px-6 py-3.5 bg-primary-brand hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-bold tracking-widest rounded-sm transition-all uppercase shadow-md hover:shadow-lg"
-                    style={{ backgroundColor: "#7c142b" }}
+                    className="w-full inline-flex items-center justify-center px-6 py-3.5 bg-primary-brand hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-bold tracking-widest rounded-xl transition-all uppercase shadow-[0_12px_30px_rgba(124,20,43,0.22)] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(124,20,43,0.28)] active:translate-y-0"
                   >
                     {isSubmitting ? "Đang gửi..." : "Nhận tư vấn miễn phí"}
                   </button>
@@ -328,7 +338,7 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
                     </p>
 
                     <a
-                      href={`tel:${BRAND_INFO.hotline}`}
+                      href={`tel:${BRAND_INFO.hotlineTel}`}
                       className="mt-1 block text-lg font-bold text-white hover:text-[#f8d48e] transition-colors"
                     >
                       {BRAND_INFO.hotline}
@@ -377,13 +387,17 @@ export default function ContactForm({ prefilledProduct, onClearPrefill }: Contac
                   <img
                     src={zaloQr}
                     alt="Mars Group Zalo"
+                    width={176}
+                    height={176}
+                    loading="lazy"
+                    decoding="async"
                     className="w-72 h-72 object-contain"
                   />
                 </div>
 
                 <div className="mt-6 flex justify-center">
                   <a
-                    href="https://zalo.me/2446504417439174890"
+                    href={BRAND_INFO.zaloUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="

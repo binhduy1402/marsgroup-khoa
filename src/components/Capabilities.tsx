@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import caseStudy01 from "../assets/casestudy01.jpg";
+import caseStudy01 from "../assets/casestudy01.webp";
 
 const stats = [
   { value: "10K+", label: "Bộ quà tặng" },
@@ -47,7 +47,9 @@ export default function Capabilities() {
             <div className="group relative min-h-[320px] overflow-hidden">
               <img
                 src={caseStudy01}
-                alt="Case Study"
+                alt="Dự án quà tặng Tết doanh nghiệp"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/15 to-transparent" />
@@ -78,7 +80,7 @@ export default function Capabilities() {
                     key={stat.label}
                     className="rounded-xl border border-[#7c142b]/10 bg-[#7c142b]/[0.03] px-2 py-4 text-center"
                   >
-                    <div className="font-['Lora'] text-2xl font-bold text-[#7c142b]">
+                    <div className="font-serif text-2xl font-bold text-[#7c142b]">
                       {stat.value}
                     </div>
                     <div className="mt-0.5 text-[11px] leading-tight text-gray-500">
